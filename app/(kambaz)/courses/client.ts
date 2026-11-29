@@ -77,3 +77,24 @@ export const deleteAssignment = async (assignmentId: string) => {
   const { data } = await axios.delete(`${ASSIGNMENTS_API}/${assignmentId}`);
   return data;
 };
+
+export const findEnrollments = async (uid: string) => {
+  const { data } = await axios.get(
+    `${HTTP_SERVER}/api/users/${uid}/enrollments`,
+  );
+  return data;
+};
+
+export const enrollIntoCourse = async (uid: string, cid: string) => {
+  const { data } = await axios.post(
+    `${HTTP_SERVER}/api/users/${uid}/courses/${cid}`,
+  );
+  return data;
+};
+
+export const unenrollFromCourse = async (uid: string, cid: string) => {
+  const { data } = await axios.delete(
+    `${HTTP_SERVER}/api/users/${uid}/courses/${cid}`,
+  );
+  return data;
+};
