@@ -4,6 +4,7 @@ import { useState } from "react";
 import { FaUserCircle } from "react-icons/fa";
 import { useEnrollmentsStore } from "../../../../store/enrollmentsStore";
 import { emptyUser, useAccountContext, type User } from "../../../../account/AccountContext";
+import * as client from "../../../../courses/client";
 
 // added some setuser to empty after adding and updating so it doesnt hold onto info
 export default function PeopleTable({ cid }: { cid: string }) {
@@ -12,9 +13,10 @@ export default function PeopleTable({ cid }: { cid: string }) {
   const [user, setUser] = useState<User>(emptyUser);
   const enrolled = users.filter((usr) =>
     enrollments.some((enrollment) => enrollment.user === usr._id && enrollment.course === cid));
-  const addUser = () => {
+  const addUser = async () => {
     const newUser = createUser(user);
-    enrollIntoCourse(newUser._id, cid);
+    const enrollment = await client.enrollIntoCourse(newUser._id, cid);
+    enrollIntoCourse(enrollment);
     setUser(emptyUser);
   };
   return (
