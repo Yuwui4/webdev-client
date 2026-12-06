@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const SERVER_URL =
-  process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:4000";
+  process.env.NEXT_PUBLIC_HTTP_SERVER || "http://localhost:4000";
 
 export default function Connections() {
   const [status, setStatus] = useState<object | null>(null);
