@@ -17,12 +17,19 @@ export default function Modules() {
 
   const courseId = String(cid);
 
+  const load = async () => {
+    setModules(await client.findModulesForCourse(courseId));
+  };
   useEffect(() => {
-    const load = async () => {
-      setModules(await client.findModulesForCourse(courseId));
-    };
     load();
-  }, [courseId, setModules]);
+  }, [courseId]);
+  
+  // useEffect(() => {
+  //   const load = async () => {
+  //     setModules(await client.findModulesForCourse(courseId));
+  //   };
+  //   load();
+  // }, [courseId, setModules]);
 
   const onAddModule = async (moduleName: string) => {
     const created = await client.createModuleForCourse(courseId, {
@@ -31,6 +38,14 @@ export default function Modules() {
     addModule(created);
   };
 
+  // const onAddModule = async () => {
+  //   const created = await client.createModuleForCourse(courseId, {
+  //     name: moduleName,
+  //   });
+  //   addModule(created);
+  // };
+
+  
   const onRemoveModule = async (moduleId: string) => {
     await client.deleteModule(moduleId);
     deleteModule(moduleId);
@@ -40,6 +55,11 @@ export default function Modules() {
     const saved = await client.updateModule(module);
     updateModule(saved);
   };
+
+  // const onUpdateModule = async (module) => {
+  //   const saved = await client.updateModule(module);
+  //   updateModule(saved);
+  // };
 
   return (
     <div className="wd-modules">

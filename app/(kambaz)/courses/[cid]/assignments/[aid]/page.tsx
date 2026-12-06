@@ -6,6 +6,7 @@ import { useState } from "react";
 import { emptyAssignment, useAssignmentsStore, type Assignment } from "../../../../store/assignmentsStore";
 import * as client from "../../../client"
 
+
 export default function AssignmentEditor() {
   const { cid, aid } = useParams();
   const router = useRouter();
@@ -64,7 +65,7 @@ export default function AssignmentEditor() {
 
       // addAssignment({...emptyAssignment, title, course: String(cid), description, points, due, available, availableUntil} as Assignment);
     } else {
-      const saved = await client.updateAssignment({
+      const updates = {
         ...assignment,
         title,
         description,
@@ -72,8 +73,10 @@ export default function AssignmentEditor() {
         due,
         available,
         availableUntil,
-      } as Assignment);
-      updateAssignment(saved);
+      } as Assignment;
+
+      await client.updateAssignment(updates);
+      updateAssignment(updates);
 
       // updateAssignment({...assignment, title, description, points, due, available, availableUntil,} as Assignment);
     }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FaFileAlt, FaTrash } from "react-icons/fa";
 import { useAssignmentsStore } from "../../../store/assignmentsStore";
 
+
 export default function AssignmentItem({
   cid, aid, title, details, onDelete,
 }: {
