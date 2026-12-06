@@ -10,7 +10,7 @@ export default function Connections() {
 
   const readConnectionStatus = async () => {
     try {
-      const response = await fetch( `${SERVER_URL}` );
+      const response = await fetch(`${SERVER_URL}/lab6/status`);
       const data = await response.json();
       setStatus(data);
     } catch (error) {
