@@ -136,6 +136,9 @@ export default function Quizzes() {
       </div>
 
       <hr className="mb-4" />
+      <h3 className="mb-3 flex items-center justify-between rounded bg-neutral-200 p-3 text-l">
+        Assignment Quizzes
+      </h3>
 
       {/* create quiz message only shows up if u faculty */}
       {sortedQuizzes.length === 0 ? (
@@ -146,10 +149,6 @@ export default function Quizzes() {
         )
       ) : (
         <div>
-          <h3 className="mb-3 flex items-center justify-between rounded bg-neutral-200 p-3 text-l">
-            Assignment Quizzes
-          </h3>
-
           <ul className="m-0 list-none p-0">
             {sortedQuizzes.map((quiz) => (
               <QuizItem
