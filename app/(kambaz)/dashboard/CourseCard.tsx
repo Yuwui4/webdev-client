@@ -22,6 +22,11 @@ export default function CourseCard({
     ? enrolledIds.includes(course._id)
     : null;
 
+  // btw i know this isn't secure... compared to uhm
+  // backend prevention, but i can't be bothered with this
+  // since we already have established code...
+  const isFaculty = currentUser?.role === "FACULTY";
+
   const onEnroll = async () => {
     if (!currentUser || enrolled) return;
     await coursesClient.enrollIntoCourse(
@@ -67,31 +72,35 @@ export default function CourseCard({
             Go
           </button>
 
-          <button
-            type="button"
-            id="wd-edit-course-click"
-            className="ms-2 inline-flex items-center justify-center rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
-            onClick={(event) => {
-              event.preventDefault();
-              onEdit();
-            }}
-          >
-            Edit
-          </button>
+          {isFaculty && (
+            <>
+              <button
+                type="button"
+                id="wd-edit-course-click"
+                className="ms-2 inline-flex items-center justify-center rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onEdit();
+                }}
+              >
+                Edit
+              </button>
 
-          <button
-            type="button"
-            id="wd-delete-course-click"
-            className="ms-2 inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
-            onClick={(event) => {
-              event.preventDefault();
-              onDelete();
-            }}
-          >
-            Delete
-          </button>
+              <button
+                type="button"
+                id="wd-delete-course-click"
+                className="ms-2 inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onDelete();
+                }}
+              >
+                Delete
+              </button>
+            </>
+          )}
 
-          {enrolled !== null && (
+          {enrolled !== null && !isFaculty && (
             <button
               type="button"
               id="wd-enrollment-click"

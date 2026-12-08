@@ -1,0 +1,26 @@
+[
+  {
+    "_id": "testquiz",
+    "title": "Test Quiz",
+    "course": "RS101",
+    "description": "ding ding ding",
+    "quizType": "Graded_Quiz",
+    "points": 100,
+    "assignmentGroup": "Quizzes",
+    "shuffleAnswers": true,
+    "timeLimit": 30,
+    "multipleAttempts": true,
+    "howManyAttempts": 3,
+    "showCorrectAnswers": true,
+    "accessCode": "",
+    "oneQuestionAtATime": false,
+    "webcamRequired": false,
+    "lockQuestionsAfterAnswering": false,
+    "due": "2024-05-20",
+    "available": "2024-05-20",
+    "availableUntil": "2024-05-20",
+    "published": true,
+    "questionCount": 10,
+    "questions": []
+  }
+]
